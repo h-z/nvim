@@ -9,7 +9,6 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
 vim.opt.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim
 vim.opt.colorcolumn = "120" -- Show vertical bar to indicate 120 chars
 vim.opt.cursorline = true -- Highlight the cursor line
-vim.opt.expandtab = true -- Use spaces to insert a tab
 vim.opt.fillchars = "eob: " -- Hide ~ in line number column after end of buffer
 
 vim.opt.grepprg = "rg --vimgrep" -- Use ripgrep for file search
@@ -55,6 +54,8 @@ vim.api.nvim_create_user_command("Wq", "wq", {})
 vim.api.nvim_create_user_command("W", "w", {})
 vim.api.nvim_create_user_command("Qa", "qa", {})
 vim.api.nvim_create_user_command("Q", "q", {})
+vim.keymap.set("n", "<leader>cp", ":let @+=@%<CR>", { noremap = true, silent = true })
+vim.keymap.set({ "n", "v" }, "<leader>/", ":Commentary<CR>", { noremap = true, silent = true })
 
 -- Plugin manager: lazy.nvim
 
